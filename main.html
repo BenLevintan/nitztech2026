@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>האקתון ניצנים 2026 - המדריך לצוותים</title>
+    <style>
+        :root {
+            --primary: #1e3a8a; 
+            --secondary: #0ea5e9; 
+            --bg: #f8fafc;
+            --text: #334155;
+            --white: #ffffff;
+            --danger: #ef4444;
+            --nav-bg: #1e293b;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        h1 { margin: 0; font-size: 2.2rem; }
+        p.subtitle { font-size: 1.1rem; opacity: 0.9; margin-top: 5px; }
+        
+        /* Navigation Bar */
+        nav {
+            background-color: var(--nav-bg);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav button {
+            background: none;
+            border: none;
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+        nav button:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        nav button.active {
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        /* Content Area */
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .tab-content {
+            display: none;
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            animation: fadeIn 0.4s;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { color: var(--primary); margin-top: 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+        h3 { color: var(--secondary); margin-bottom: 0.5rem; margin-top: 1.5rem;}
+        ul, ol { padding-right: 1.5rem; }
+        li { margin-bottom: 0.75rem; }
+        
+        /* Table Styles */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        .schedule-table th, .schedule-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: right;
+        }
+        .schedule-table th { background-color: #f1f5f9; color: var(--primary); font-weight: bold; }
+        .schedule-table tr:hover { background-color: #f8fafc; }
+        
+        .highlight { font-weight: bold; color: var(--danger); }
+        .badge {
+            background-color: #dbeafe;
+            color: var(--primary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            nav button { flex: 1 1 50%; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+            nav button.active { border-bottom: 3px solid var(--secondary); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>NITZATHON 2026</h1>
+        <p class="subtitle">Tech By Teens For Teens</p>
+    </header>
+
+    <nav>
+        <button class="tab-link active" onclick="openTab(event, 'schedule')">לו"ז ההאקתון</button>
+        <button class="tab-link" onclick="openTab(event, 'criteria')">קריטריונים לשיפוט</button>
+        <button class="tab-link" onclick="openTab(event, 'pitch')">הצגת הפרויקט</button>
+        <button class="tab-link" onclick="openTab(event, 'system')">הגשה במערכת</button>
+    </nav>
+
+    <div class="container">
+        
+        <div id="schedule" class="tab-content active">
+            <h2>לו"ז ההאקתון ⏱️</h2>
+            <p>לוח הזמנים המלא ליום האירוע:</p>
+            <table class="schedule-table">
+                <tr><th>שעה</th><th>פעילות</th></tr>
+                <tr><td>10:30</td><td>דברי פתיחה</td></tr>
+                <tr><td>11:00</td><td>הזנקה!</td></tr>
+                <tr><td>13:00</td><td>ארוחת צהריים</td></tr>
+                <tr><td>15:00</td><td>תחילת שיפוט בקבוצות</td></tr>
+                <tr><td>15:30</td><td>אירוע סיום שנה ג'</td></tr>
+                <tr><td>16:30</td><td>שריקת סיום ותחילת שיפוט מחוזי</td></tr>
+                <tr><td>17:00</td><td>ארוחת ערב <br><span class="highlight">(שימו לב: שעת יעד סופית להגשות במערכת)</span></td></tr>
+                <tr><td>18:00</td><td>שיפוט גמר</td></tr>
+                <tr><td>18:30</td><td>אירוע הגמר הגדול!</td></tr>
+                <tr><td>20:00</td><td>סיום משוער</td></tr>
+            </table>
+        </div>
+
+        <div id="criteria" class="tab-content">
+            <h2>איך השופטים יבחנו אתכם? 🏆</h2>
+            <ul>
+                <li><strong>התחרות עצמה:</strong> נבחנת הרלוונטיות לאתגר ההאקתון, פתרון הבעיה בצורה טובה, חדשנות ומקוריות מול השוק, והאימפקט - יכולת המוצר ליצור שינוי ואופק התפתחות.</li>
+                <li><strong>ביצוע טכני:</strong> הקוד חייב לרוץ ביציבות וללא באגים. תיבדק יעילות, קריאות, מימוש מאפיינים ייחודיים ומורכבים שנלמדו עצמאית, ורמת ההבנה של הצוות (במיוחד יכולת ההסבר על שימוש ב-AI או קוד פתוח).</li>
+                <li><strong>עבודת צוות:</strong> תרומה משמעותית של כל החניכים, מוטיבציה, מסוגלות, שיתוף פעולה והדדיות.</li>
+                <li><strong>הצגת הפרויקט:</strong> טיב הפיץ' עצמו והמצגת המלווה.</li>
+                <li><strong>שלב הגמר:</strong> נוחות ועיצוב ממשק המשתמש (UX/UI), חוויית שימוש חיובית, וכן רמת המוכנות של המוצר לשוק.</li>
+            </ul>
+        </div>
+
+        <div id="pitch" class="tab-content">
+            <h2>איך לבנות פיץ' מנצח 🎤</h2>
+            <p>יש לכם 5-7 דקות להציג את הפרויקט באופן שישקף את העבודה שלכם. המבנה המומלץ:</p>
+            <ol>
+                <li><strong>הצגה עצמית:</strong> מי אתם וחלוקת העבודה בצוות.</li>
+                <li><strong>עולם הבעיה:</strong> מה הבעיה ומי קהל היעד.</li>
+                <li><strong>הרעיון:</strong> הפתרון שלכם ולמה הוא עובד.</li>
+                <li><strong>המוצר (הדגמה!):</strong> איך ה-MVP נראה, רץ, ומהו אפקט ה-Wow שלכם.</li>
+                <li><strong>מימוש:</strong> מבנה המערכת, שפות וטכנולוגיות שהשתמשתם בהן.</li>
+                <li><strong>רפלקציה ועתיד:</strong> אתגרים, למידה, ופיצ'רים עתידיים.</li>
+            </ol>
+            
+            <h3>קווים מנחים למצגת עצמה:</h3>
+            <ul>
+                <li>המצגת היא כלי עזר מלווה בלבד (כמו "דף שליפים"), כתבו נקודות בעזרתן תרחיבו בעל פה ולא פסקאות שלמות.</li>
+                <li>שמרו על חזות נעימה, שקף אחד לרעיון אחד, ובחרו פונט גדול מספיק.</li>
+                <li>הימנעו מתמונות וממים שזזים ללא הפסקה כדי לא להסיט את תשומת הלב של הקהל מכם.</li>
+            </ul>
+
+            <h3>קווים מנחים להופעה:</h3>
+            <ul>
+                <li>שלבו סיפור אישי (Storytelling) ודוגמאות מהחיים.</li>
+                <li>תאמינו במה שאתם אומרים! הלהיבו את הקהל עם אינטונציה, הבעות פנים ותנועות ידיים.</li>
+                <li>הדגישו חוזקות (קוד מרשים, דברים שלמדתם עצמאית) והשיבו לשאלות במקצועיות.</li>
+                <li>לתרגל, לתרגל, לתרגל! ודאו שאתם עומדים בדיוק בזמן המוקצב.</li>
+            </ul>
+        </div>
+
+        <div id="system" class="tab-content">
+            <h2>מדריך מערכת ההגשות (HackOS) 💻</h2>
+            <p>מערכת ההאקתון היא המרכז הדיגיטלי דרכה מעלים את הפרויקט לשיפוט.</p>
+            
+            <h3>שלב 1: התחברות (לנציג אחד מכל צוות)</h3>
+            <ul>
+                <li>היכנסו למערכת והזינו את המייל איתו נרשמתם (nitzanim.hackos.app).</li>
+                <li>תקבלו קוד כניסה למייל (בדקו גם בתיקיית הספאם). יש להשלים את הרישום על ידי יצירת פרופיל אישי.</li>
+            </ul>
+
+            <h3>שלב 2: מה חובה להעלות?</h3>
+            <p>אפשר לעלות עד 5 תוצרים בפורמט קישור/קובץ:</p>
+            <ul>
+                <li><span class="badge">1</span> <strong>מצגת הפיץ' שלכם</strong>.</li>
+                <li><span class="badge">2</span> <strong>תיקיית ZIP</strong> עם כל קבצי הקוד, התמונות, המסמכים וכל מה שצריך כדי להבין את הפרויקט.</li>
+            </ul>
+
+            <h3>שלב 3: איך מגישים?</h3>
+            <ul>
+                <li>לכל קובץ או קישור שאתם מעלים, לחצו "Submit" בנפרד.</li>
+                <li>אחרי שהעליתם הכל, <strong>חובה ללחוץ על "הגישו סופית"</strong> כדי שההגשה באמת תיקלט במערכת ותיבחן על ידי צוות השופטים.</li>
+            </ul>
+
+            <h3>דדליין קריטי! ⏰</h3>
+            <p class="highlight">דדליין להגשה: עד השעה 17:00 ביום ההאקתון. צוות שלא יעלה מצגת או קוד בזמן - לא יוכל להשתתף בשיפוט!</p>
+        </div>
+
+    </div>
+
+    <script>
+        function openTab(evt, tabId) {
+            // Hide all tab content
+            var tabContent = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabContent.length; i++) {
+                tabContent[i].classList.remove("active");
+            }
+
+            // Remove 'active' class from all buttons
+            var tabLinks = document.getElementsByClassName("tab-link");
+            for (var i = 0; i < tabLinks.length; i++) {
+                tabLinks[i].classList.remove("active");
+            }
+
+            // Show the specific tab content
+            document.getElementById(tabId).classList.add("active");
+            
+            // Add an 'active' class to the button that opened the tab
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
